@@ -65,6 +65,11 @@ Source lives in `src/gemma_2_embedding_model/`; working guidance lives in
 `docs/agents/`. Downloaded weights (`models/`), data (`datasets/`), output
 (`artifacts/`), caches/builds/logs (`runtime/`), and `/.tmp.*` stay outside Git.
 
+The first book experiment is [Ruth](experiments/ruth_embeddings/README.md):
+85 verses in eight shared, chapter-bounded chunks, successfully embedded with
+both models. Runs live in `artifacts/embeddings/kjv/ruth/<UTC run id>/`, with
+shared chunks, a source/model manifest, per-backend vectors, and validation.
+
 Checks:
 
 ```bash
