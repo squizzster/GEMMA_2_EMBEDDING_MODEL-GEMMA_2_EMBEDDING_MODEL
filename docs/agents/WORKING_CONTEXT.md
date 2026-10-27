@@ -9,5 +9,5 @@
 | Input selection | Official Qwen3-Embedding-8B Q5_K_M GGUF; google/embeddinggemma-2 text-only BF16. Revisions/checksum live in models.py. |
 | Generated files | Local-only `models/`, `datasets/`, `artifacts/`, `runtime/`, and `/.tmp.*`. |
 | Instructions | Work only within this project; follow the workspace AGENTS.md and these local guides. |
-| Current direction | Explore the first Ruth embeddings in artifacts/embeddings/kjv/ruth/. Reproduction script: experiments/ruth_embeddings/run.py. Default one input and 1,024 tokens; Qwen reloads per input for batch size 1. |
+| Current direction | Ruth benchmark prepared before query evaluation: experiments/ruth_embeddings/benchmark/ (20 questions, source-grounded answers, three per-case reviews, hash freeze). No benchmark queries evaluated yet. |
 | Creative direction | Let observed results guide the next adaptation. |

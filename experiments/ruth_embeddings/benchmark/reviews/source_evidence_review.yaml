@@ -1,0 +1,247 @@
+reviewer_task: /root/ruth_source_audit
+reviewed_benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+source_sha256: 074f52c372cf180a7609e662aeba8677ad67c23e99dd2c15f001812c2e0832e2
+review_status: completed
+verdict: pass
+revision_history:
+  - reviewed_benchmark_sha256: 09508222bcdfb5d979a1e9de664abfefdf4c12e16cd950c942d9dd71bffc9097
+    verdict: changes_required
+    cases_requiring_revision: [RUTH-05, RUTH-15]
+    initial_critical_finding: >-
+      Two required multi-chunk sets were stricter than the questions required.
+      They would falsely mark sufficient single-chunk retrieval as incomplete,
+      inflating apparent difficulty and creating artificial failures. Accept A
+      alone for RUTH-05 and G alone for RUTH-15, with matching wording, tag and
+      expected-answer adjustments; alternatively explicitly request the additional
+      passage's distinct fact before requiring a second chunk.
+  - reviewed_benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+    verdict: pass
+    resolution: >-
+      Re-read the final file in full and confirmed all 20 individual cases.
+      RUTH-05 now accepts A alone and requires clinging rather than an additional
+      renewed speech. RUTH-15 now accepts G alone, cites prior right explicitly
+      at 4:4, and removes the extraneous threshing-floor promise demand. RUTH-18
+      explicitly excludes an unrecorded legal-adoption claim. The question-only
+      query policy, no-context future answer baseline and pre-evaluation status
+      are appropriate. No remaining critical source/evidence issues found.
+review_scope:
+  - Independently read all 85 verses in all four local chapters.
+  - Read all eight shared chunk texts and boundaries.
+  - Reviewed every question, required fact, forbidden claim and sufficient evidence set.
+  - Did not inspect embeddings, model scores or retrieval results.
+chunk_aliases:
+  A: kjv-ruth-01-01-15
+  B: kjv-ruth-01-16-22
+  C: kjv-ruth-02-01-13
+  D: kjv-ruth-02-14-23
+  E: kjv-ruth-03-01-15
+  F: kjv-ruth-03-16-18
+  G: kjv-ruth-04-01-13
+  H: kjv-ruth-04-14-22
+per_case:
+  - id: RUTH-01
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Ruth 4:13 explicitly names Boaz and narrates the marriage. G alone is
+      sufficient. The question's near-end qualification distinguishes this
+      husband from Mahlon and does not require any other source.
+  - id: RUTH-02
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Ruth 1:20 directly supplies both Mara and Naomi's stated reason. B alone
+      suffices. The expected answer correctly avoids requiring a dictionary
+      etymology or attributing the request to Ruth.
+  - id: RUTH-03
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Ruth 4:2 explicitly counts ten selected elders. G alone supplies that
+      number and the broader witnesses context at 4:9. The forbidden assertion
+      of exactly ten total witnesses is appropriately excluded; the account
+      does not supply a total witness count.
+  - id: RUTH-04
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Ruth 4:10 explicitly identifies Ruth as Mahlon's wife, so G alone is
+      sufficient. Ruth 1:4 does not pair each named wife with a named son; A
+      is correctly contextual rather than a substitute for the explicit pairing.
+  - id: RUTH-05
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Corrected and re-verified. A contains the initial plural reply (1:10), Ruth
+      clinging (1:14), and Orpah's later return (1:14-15), so the final A-only
+      sufficient set is fair. The final required facts no longer demand the
+      distinct renewed speech at 1:16. B is correctly optional context and the
+      mandatory chunk-boundary tag is removed. The initial overstrict label is
+      preserved in revision_history rather than silently erased.
+  - id: RUTH-06
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      B contains the pledge at 1:16, Naomi's identification and the two women's
+      return at 1:19-22. E contains Naomi named as Ruth's mother-in-law at 3:1,
+      Boaz's named scene context at 3:7 and the different request at 3:9. B+E
+      therefore resolves the recipient and both scenes; A supplies helpful
+      preceding dialogue but is not mandatory. Neither B nor E alone supplies
+      the whole comparison. No completed marriage that night is narrated.
+  - id: RUTH-07
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Ruth 1:22 in B gives the beginning of barley harvest. Ruth 2:23 in D
+      explicitly gives both barley and wheat harvest endpoints. B+D is a
+      genuine two-chunk requirement for these two requested facts, with no
+      exact dates or duration implied.
+  - id: RUTH-08
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      C contains Naomi's recorded permission at 2:2 and the field ownership at
+      2:3. The answer carefully distinguishes what the instruction records from
+      unsupported claims about Ruth's prior knowledge, deliberate selection,
+      or theological causation. Later directions in D/E do not change the
+      recorded pre-trip instruction. C alone is sufficient.
+  - id: RUTH-09
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Both agent attributions occur in Ruth 2:9, within C. Drinking water is a
+      reasonable ordinary paraphrase of the vessels and what the young men
+      have drawn; the key required fact is the young men's role. A protective
+      instruction does not establish that an assault occurred. C alone suffices.
+  - id: RUTH-10
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Ruth 2:14 explicitly supplies vinegar, names Boaz and attributes the
+      parched corn to him. D alone suffices; E's later eating/drinking scene is
+      merely a confuser. The source does not establish a modern botanical
+      identification such as maize for the meal's corn.
+  - id: RUTH-11
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Ruth 2:17 in D preserves the approximation about an ephah. The separate
+      six measures appear both at 3:15 in E and at 3:17 in F. D+E OR D+F are
+      correctly sufficient alternatives. Do not demand both E and F. No named
+      unit, exact modern weight or exact ratio for the later measures is given
+      anywhere in the supplied book. This is answerable as a source-limited
+      correction, rather than a fully unanswerable question.
+  - id: RUTH-12
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Ruth 3:17 in F alone contains the reported instruction not to go empty to
+      her mother-in-law. E gives the amount but not this specific reported
+      reason. F is the correct sole sufficient chunk. The answer appropriately
+      avoids replacing the reported instruction with an inferred romantic motive.
+  - id: RUTH-13
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      E names Boaz at 3:7 and reports his question at 3:9. F reports the return
+      to Ruth's mother-in-law and the second question at 3:16. E also identifies
+      that mother-in-law as Naomi at 3:1. E+F therefore supports both roles and
+      the change of scene. No disputed interpretation of the second question's
+      intended meaning is needed to identify its speaker.
+  - id: RUTH-14
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Ruth 3:18 in F supplies waiting until the outcome is known and Naomi's
+      expectation of completion this day. Required facts correctly scope the
+      pending status to her wording and distinguish expectation from reported
+      completion. F alone suffices; G would show the later resolution but is
+      not needed to answer what Naomi's instruction says.
+  - id: RUTH-15
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      Corrected and re-verified. G alone establishes every requested fact: prior
+      right in 4:4 (I am after thee), the nearer man's initial agreement at 4:4,
+      the Ruth/inheritance condition at 4:5, his reversal and stated inheritance
+      reason at 4:6, and Boaz's purchase at 4:9-10. The final answer no longer
+      demands the earlier conditional threshing-floor promise. E is correctly
+      contextual and 3:12 is explicitly context_only. The final G-only label
+      avoids manufacturing a multi-chunk retrieval failure.
+  - id: RUTH-16
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      The nearer man's personal name is absent from all 85 verses. Ruth 4:1
+      uses such a one as an address and 3:12 establishes the relative's prior
+      position, but neither supplies a personal name. No positive chunk set is
+      appropriate; the contextual chunks must not become automatic retrieval
+      successes. Historical unknowability or absence of a real name would be
+      stronger unsupported claims.
+  - id: RUTH-17
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      A contains the rhetorical questions at 1:11-13, including conditional
+      language and urging the women to return. Those verses positively correct
+      the invented promise; this case is fairly answerable despite lacking the
+      requested fictitious son's name. A alone is sufficient. The actual later
+      child in H and marriage in G do not instantiate this hypothetical.
+  - id: RUTH-18
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      G explicitly names Ruth and narrates conception and birth at 4:13. H
+      reports Naomi's nursing at 4:16 and the neighbouring women's naming of
+      Obed at 4:17. G+H is a direct, unambiguous sufficient set for all requested
+      facts. H's reference to a son born to Naomi does not override either
+      4:13 or 4:15, and the source does not require a legal-adoption claim.
+      The question asks what Naomi did; became nurse supplies the substantive
+      role without needing to recite every physical action in that verse. The
+      final added prohibition of an explicitly recorded legal adoption is
+      correct: the source records nursing and naming, not such a legal act.
+  - id: RUTH-19
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      No price or silver amount appears anywhere in the supplied book. Ruth
+      4:9 confirms a purchase without stating its cost. G is contextual only,
+      and an empty positive evidence set is correct. No payment amount,
+      including zero or a number borrowed from the elders, may be inferred.
+  - id: RUTH-20
+    verdict: pass
+    answerability_verified: true
+    notes: >-
+      H contains the comparison better than seven sons at 4:15. A explicitly
+      names two sons, Mahlon and Chilion, at 1:2 and calls Naomi their mother
+      contextually at 1:5. A+H is genuinely required for the comparison and the
+      requested opening names. The answer correctly restricts two to the named
+      opening family list rather than asserting a complete lifetime birth count.
+global_findings:
+  - severity: informational
+    cases: [RUTH-05, RUTH-15]
+    finding: >-
+      Both initial critical retrieval-label findings are resolved in the final
+      reviewed hash. RUTH-05 accepts A alone and RUTH-15 accepts G alone. Their
+      corrected wording and requirements match those sufficient sources. The
+      original findings remain recorded in revision_history.
+  - severity: informational
+    finding: >-
+      All 20 answerability classifications and the factual answer content are
+      source-faithful. Eighteen have positive corrective or direct evidence;
+      two ask for facts absent from the complete source. Required unknowns in
+      an otherwise answerable correction do not automatically make that entire
+      case fully unanswerable.
+  - severity: informational
+    finding: >-
+      The contract separates retrieval from generation, identifies chunk-set
+      AND/OR semantics, excludes missing-answer cases from positive metrics,
+      and warns about eight-chunk corpus exposure and correlated questions.
+      Those qualifications prevent several common forms of misleading scoring.
+  - severity: informational
+    finding: >-
+      Evidence sets are curated direct support rather than an exhaustive
+      formal proof enumeration. If a later answer cites an unlisted but valid
+      passage combination, review its source support transparently; do not
+      turn unlisted chunks into automatic hard negatives or rewrite this version
+      silently after observing either model's scores.

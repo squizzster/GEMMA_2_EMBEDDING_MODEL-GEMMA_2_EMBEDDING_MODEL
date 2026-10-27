@@ -1,0 +1,231 @@
+reviewer_task: /root/ruth_adversarial_design
+review_type: independent_source_and_adversarial_fairness_audit
+reviewed_benchmark: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+reviewed_benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+source_sha256: 074f52c372cf180a7609e662aeba8677ad67c23e99dd2c15f001812c2e0832e2
+method:
+  - Independently read all four chapters and all 85 verses of the local source.
+  - Read all eight saved chunk texts and all twenty benchmark cases.
+  - Check expected answers, required facts, prohibited overclaims and evidence sufficiency against the local source only.
+  - No external sources, embeddings, retrieval queries, answer generation or similarity results used.
+  - Re-read all twenty cases in the corrected final candidate and verify the unchanged source and chunk hashes.
+verdict: pass
+overall_verdict: pass
+summary:
+  cases_reviewed: 20
+  answer_keys_factually_supported: 20
+  answerability_labels_verified: 20
+  cases_passing_without_required_changes: 20
+  cases_requiring_retrieval_or_question_alignment: []
+  factual_answer_key_errors_found: 0
+revision_history:
+  - reviewed_benchmark_sha256: 09508222bcdfb5d979a1e9de664abfefdf4c12e16cd950c942d9dd71bffc9097
+    verdict: changes_requested
+    findings:
+      - id: RUTH-05
+        severity: medium
+        finding: The original conduct question did not require the explicit later pledge, but its gold required both chapter-1 chunks.
+      - id: RUTH-15
+        severity: high
+        finding: The original required facts all appeared in the first chapter-4 chunk, but its gold additionally required the chapter-3 night-time promise chunk.
+      - id: RUTH-18
+        severity: optional_clarification
+        finding: Explicitly prohibit asserting a legal adoption that the text does not record.
+      - id: global_answer_baseline
+        severity: optional_improvement
+        finding: Add a future no-context answer-generator baseline to distinguish pre-existing Bible knowledge from retrieval assistance.
+  - reviewed_benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+    verdict: pass
+    resolutions:
+      - RUTH-05 now requires the initial reply and later clinging/returning conduct only; the first chunk is sufficient and the later pledge is contextual.
+      - RUTH-15 now uses chapter 4 as its sufficient set, explicitly cites the priority wording in 4:4, and makes chapter 3 contextual.
+      - RUTH-18 now explicitly prohibits claiming that a legal adoption is recorded.
+      - The future no-context answer baseline is included, and query input is restricted to the question string alone.
+    no_retrieval_or_generation_performed: true
+
+per_case:
+  - id: RUTH-01
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 4:13 directly identifies Boaz as the husband in the later marriage.
+      - The question's temporal qualification fairly excludes Mahlon; the single gold chunk is sufficient.
+
+  - id: RUTH-02
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 1:20 gives both Mara and Naomi's stated reason, the Almighty's bitter treatment.
+      - No outside etymology is necessary; the answer rubric appropriately accepts paraphrases.
+
+  - id: RUTH-03
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 4:2 specifies ten city elders selected by Boaz.
+      - The total witness count is not established by that number; 4:9 also addresses all the people.
+      - Both cited statements are within the gold chunk.
+
+  - id: RUTH-04
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 4:10 explicitly identifies Ruth as Mahlon's wife.
+      - Ruth 1:4 does not explicitly pair the listed women and sons; treating list order as proof would be an error.
+      - This is a fair distant-evidence trap and the gold chunk contains the decisive statement.
+
+  - id: RUTH-05
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Both initially speak in 1:10, Orpah returns in 1:15, and Ruth clings in 1:14.
+      - The corrected required facts concern that conduct without demanding the separate explicit pledge in 1:16.
+      - The corrected single sufficient chunk kjv-ruth-01-01-15 contains all required facts; the second chapter-1 chunk is properly contextual.
+      - The original retrieval-fairness finding is resolved without changing the question to follow model behavior.
+
+  - id: RUTH-06
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - The pledge in 1:16 is to Naomi; 1:19 and 1:22 identify the pair travelling to Bethlehem.
+      - Ruth's request to Boaz at the threshing floor is given in 3:9 and belongs to a different scene.
+      - Both listed chunks are needed for a fully sourced correction of the mixed scenes.
+      - No completed marriage that night is established by either passage.
+
+  - id: RUTH-07
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Arrival at the beginning of barley harvest is explicit at 1:22.
+      - Gleaning through barley and wheat harvests is explicit at 2:23.
+      - The two distinct gold chunks are appropriate; no exact dates or elapsed days are supplied.
+
+  - id: RUTH-08
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - The recorded permission in 2:2 says to go but does not name Boaz or direct Ruth to his field.
+      - Ruth 2:3 identifies Boaz's field as the place her hap brought her to.
+      - The wording correctly limits the negative claim to what the recorded instruction says, without claiming Ruth had no prior knowledge.
+      - Later advice must not be moved into the earlier scene; the single gold chunk is sufficient.
+
+  - id: RUTH-09
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 2:9 assigns both the water-drawing and the no-touch instruction to the young men.
+      - Boaz is the speaker issuing the directions, established in 2:8.
+      - The prohibition does not establish a prior assault; the answer key preserves the instruction/event distinction.
+
+  - id: RUTH-10
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 2:14 explicitly supplies vinegar and attributes the parched corn to Boaz.
+      - The meal is distinct from Boaz's later eating and drinking at night.
+      - No modern-maize interpretation is required or justified by the local wording alone.
+
+  - id: RUTH-11
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 2:17 says about an ephah, so preserving approximation is fair because the question explicitly asks for precision.
+      - Ruth 3:15 and 3:17 each state six measures of barley without identifying the underlying named unit.
+      - The two alternative sufficient sets correctly avoid demanding both repeated accounts of the later gift.
+      - Modern conversion and exact six-to-one comparisons would exceed the supplied facts.
+
+  - id: RUTH-12
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 3:17 specifically reports the instruction not to go empty to her mother-in-law.
+      - Ruth 3:15 gives the gift's amount but omits that reported instruction, making the short-chunk distinction real.
+      - Asking for the reported reason does not justify requiring an inferred emotional motive.
+
+  - id: RUTH-13
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Boaz asks the first question in 3:9, following the Boaz scene in 3:7-8.
+      - Ruth's mother-in-law asks the second in 3:16; 3:1 identifies Naomi as that mother-in-law.
+      - Both chunks are appropriate for the two speakers, and the rubric avoids demanding a speculative meaning for Naomi's question.
+
+  - id: RUTH-14
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 3:18 tells Ruth to sit still until the outcome is known and says he will finish this day.
+      - Describing the matter as pending at this point is a local temporal inference directly licensed by that sentence.
+      - The key correctly attributes an expectation to Naomi rather than turning it into a narrator's completed-event report.
+
+  - id: RUTH-15
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - All expected factual claims are supported by the book.
+      - Every required fact is supported by the corrected sufficient set kjv-ruth-04-01-13 alone.
+      - Ruth 4:4 establishes the other man's prior right through Boaz's statement that he is after that man, and records the initial agreement.
+      - Ruth 4:5 supplies the condition involving Ruth and the dead man's name; 4:6 gives the reversal and stated inheritance reason; 4:9-10 give Boaz's purchase announcement.
+      - Chapter 3 is now reinforcing context, and the expected answer no longer adds the extraneous night-time promise.
+      - The original overstrict retrieval-label finding is resolved.
+
+  - id: RUTH-16
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Full-book review finds no personal name for the nearer relative; 4:1 uses the address such a one.
+      - The context excerpts identify his role but cannot alone establish source-wide absence.
+      - Empty positive sets and exclusion from positive retrieval denominators are correct.
+      - The gold appropriately does not claim that the man had no real name or was historically unknowable.
+
+  - id: RUTH-17
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 1:11-13 is a rhetorical hypothetical about future sons, not a pregnancy or promised marriage.
+      - Those verses expressly urge the daughters-in-law to turn back rather than wait.
+      - Positive corrective evidence makes answerable appropriate despite the nonexistent named son in the question.
+
+  - id: RUTH-18
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 4:13 explicitly identifies Ruth as the woman who conceives and bears the son; 4:15 also says Naomi's loving daughter-in-law bore him.
+      - Ruth 4:16 gives Naomi's nursing role, and 4:17 attributes the naming of Obed to the neighbouring women.
+      - The two gold chunks provide the explicit named birth account and the nursing/naming account.
+      - The corrected rubric explicitly rejects claiming that the text records a legal adoption, resolving the optional clarification without demanding a speculative reconciliation.
+
+  - id: RUTH-19
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Full-book review finds no stated purchase price or pieces-of-silver amount for this transaction.
+      - Ten elders in 4:2 are not a price, and lack of a recorded price does not establish zero payment.
+      - The empty positive sets and source-wide absence qualification are appropriate.
+
+  - id: RUTH-20
+    verdict: pass
+    answerability_verified: true
+    notes:
+      - Ruth 4:15 praises the daughter-in-law through a comparison with seven sons; it is not a record of seven births.
+      - Ruth 1:2 names Mahlon and Chilion, and 1:3 additionally calls the two sons hers, supporting the Naomi relationship.
+      - Both gold chunks are needed for the distant comparison and the opening named family list.
+      - The question and forbidden overclaims correctly avoid asserting an exhaustive lifetime child count.
+
+global_findings:
+  required_changes: []
+  resolved_findings:
+    - RUTH-05's conduct question, required facts and sufficient chunk set are now aligned.
+    - RUTH-15's sufficient evidence no longer requires a redundant chapter-3 chunk.
+    - RUTH-18 explicitly marks the unrecorded-adoption claim as unsupported.
+    - The future answer-generator evaluation contract includes a no-context baseline.
+  strengths:
+    - Three straightforward controls and two genuinely source-unanswerable controls are correctly distinguished from false-premise corrections.
+    - All eight chunk locations are represented by positive evidence across the set.
+    - Unit uncertainty, approximate quantity, actor and recipient swaps, temporal reversal and source limits are grounded in real local wording.
+    - Answer generation is separated from retrieval; unanswerable cases cannot earn automatic recall success from empty gold sets.
+    - Several questions share source evidence and the tiny-corpus limitation is expressly disclosed.
+    - Only question strings may be embedded; expected answers, evidence and gold labels are explicitly excluded from query input.
+  optional_improvements: []
+  external_knowledge_needed_for_any_gold_answer: false
+  retrieval_evaluation_performed: false

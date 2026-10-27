@@ -1,0 +1,244 @@
+reviewer_task: independent_final_qa_review
+reviewed_benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+source_sha256: 074f52c372cf180a7609e662aeba8677ad67c23e99dd2c15f001812c2e0832e2
+verdict: pass
+review_scope:
+  source_read: Entire supplied Ruth, all four chapters and all 85 verses.
+  chunk_definitions_read: All eight shared chunks in the specified chunks.jsonl.
+  benchmark_read: All 20 questions, expected answers, required facts, forbidden claims, evidence and retrieval labels.
+  retrieval_or_vector_results_inspected: false
+  external_bible_sources_used: false
+per_case:
+- id: RUTH-01
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: Ruth 4:13 explicitly says "So Boaz took Ruth, and she was his wife". The question restricts the
+    marriage to the closing narrative, avoiding confusion with her deceased husband.'
+  - The quoted evidence is exact. kjv-ruth-04-01-13 alone is sufficient and minimal. The required fact and prohibited
+    husband substitutions are fair.
+- id: RUTH-02
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: Ruth 1:20 explicitly supplies both Mara and the reason, "the Almighty hath dealt very bitterly
+    with me." No etymology is needed.'
+  - The quotation is exact. kjv-ruth-01-16-22 alone is sufficient and minimal. Speaker attribution, required facts
+    and forbidden claims match the question.
+- id: RUTH-03
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: Ruth 4:2 names ten men of the elders; 4:9 separately addresses elders and all the people, so ten
+    is not an established count of all witnesses.'
+  - Both excerpts are exact. kjv-ruth-04-01-13 is sufficient and minimal. The question and count restriction are
+    fair.
+- id: RUTH-04
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: the exact words "Ruth the Moabitess, the wife of Mahlon" in 4:10 directly correct Chilion. Chapter
+    1 alone does not explicitly pair the listed wives and sons.'
+  - kjv-ruth-04-01-13 is sufficient and minimal; the opening chunk is appropriately context only. No outside pairing
+    tradition is needed.
+- id: RUTH-05
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Correction independently confirmed against the complete source: 1:10 gives the initial shared reply, 1:14 contrasts
+    Orpah kissing and Ruth clinging, and 1:15 reports Orpah returning to her people and gods. All three final evidence
+    snippets are exact.'
+  - The unchanged question is fully answered by kjv-ruth-01-01-15 alone. The corrected required fact is Ruth clinging
+    to Naomi rather than turning back; her separate verbal pledge in 1:16 is no longer demanded. kjv-ruth-01-16-22
+    is correctly optional context.
+  - The prior sufficient-chunk overconstraint is resolved; the final answer, facts and forbidden claims are fair
+    and source grounded.
+- id: RUTH-06
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: 1:16 belongs to Ruth''s commitment in the Naomi return scene, whereas 3:9 explicitly identifies
+    Ruth and asks the near kinsman to spread his skirt over her.'
+  - All excerpts are exact. kjv-ruth-01-16-22 and kjv-ruth-03-01-15 supply the distinct scenes and the request;
+    both are needed. The opening chapter-1 chunk adds context without being obligatory.
+  - The skirt wording is source grounded; interpreting a completed marriage that night is neither required nor supported.
+- id: RUTH-07
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: 1:22 says beginning of barley harvest; 2:23 expressly extends gleaning to the end of barley and
+    wheat harvest.'
+  - Both excerpts are exact and both listed chunks are needed. No calendar dates, crop duration or external agricultural
+    information is needed.
+- id: RUTH-08
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable as a question about recorded instruction: 2:2 gives "Go, my daughter" without naming a field; 2:3
+    identifies the actual field as Boaz''s and says "her hap".'
+  - Both excerpts are exact; kjv-ruth-02-01-13 alone is sufficient and minimal. The gold appropriately avoids inferring
+    total prior ignorance or a theological explanation.
+- id: RUTH-09
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: both clauses of 2:9 identify the young men; the first attributes the charge to the speaking Boaz,
+    and the second says they drew the water.'
+  - Both excerpts are exact; kjv-ruth-02-01-13 alone is sufficient and minimal. An order not to touch her does not
+    establish a prior assault.
+- id: RUTH-10
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: 2:14 explicitly names vinegar, opens with Boaz as speaker, and says "he reached her parched corn".'
+  - All three excerpts are exact; kjv-ruth-02-14-23 alone is sufficient and minimal. No specific modern grain identification
+    is required.
+- id: RUTH-11
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: 2:17 says "about an ephah of barley"; 3:15 and 3:17 independently attest six measures of barley,
+    without giving the specific unit underlying those measures.'
+  - All three excerpts are exact. The two alternative sufficient sets correctly accept either account of the later
+    gift, each paired with kjv-ruth-02-14-23. Neither requires the redundant third chunk.
+  - The approximation and unspecified unit are material; no precise ratio or modern conversion follows from this
+    book.
+- id: RUTH-12
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: 3:17 explicitly reports "for he said to me, Go not empty unto thy mother in law." This is a reported
+    instruction, not a request to infer his internal motive.'
+  - The excerpt is exact; kjv-ruth-03-16-18 alone is sufficient and minimal. The larger preceding chunk records
+    the gift but omits this stated reason.
+- id: RUTH-13
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: 3:7 establishes Boaz as the man, 3:9 gives his question, and 3:16 identifies the second speaker
+    as Ruth''s mother-in-law.'
+  - All excerpts are exact. The two chapter-3 chunks are both needed and sufficient. Accepting "her mother-in-law"
+    means a further chunk to independently recover Naomi's name is unnecessary.
+  - No interpretive theory about the meaning of Naomi's question is needed to identify the speakers.
+- id: RUTH-14
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: 3:18 tells Ruth to wait until she knows how the matter will fall and anticipates finishing "this
+    day". These are prospective words.'
+  - Both excerpts are exact; kjv-ruth-03-16-18 alone is sufficient and minimal. The expected answer carefully characterizes
+    Naomi's expectation rather than claiming the verse narrates completion.
+- id: RUTH-15
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Correction independently confirmed against the source: 4:4 expressly places Boaz after the other man and records
+    his initial agreement; 4:5 adds the obligation involving Ruth and the dead name; 4:6 gives his refusal and stated
+    inheritance reason; 4:9-10 identify Boaz as the purchaser. All final evidence excerpts are exact.'
+  - kjv-ruth-04-01-13 alone is sufficient and minimal for the unchanged question and corrected required facts. The
+    expected answer no longer requires the separate night-scene conditional promise. Ruth 3:12 and kjv-ruth-03-01-15
+    are correctly context only.
+  - The prior sufficient-chunk overconstraint is resolved. The rubric demands the other man having priority, without
+    demanding that the answer independently quote chapter 3 to establish his degree of kinship.
+- id: RUTH-16
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - Fully unanswerable personal-name request verified against all 85 verses. The nearer kinsman is never given a
+    personal name; 4:1 addresses him as such a one. Names elsewhere in the book do not identify him.
+  - Both context excerpts are exact. Empty positive sufficient sets and the two context-only chunk labels are correct.
+    Absence does not establish that he lacked a real-life name or was historically unidentifiable.
+- id: RUTH-17
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable false-premise correction: 1:11-13 contains hypothetical/rhetorical questions, including "If I should
+    say" and waiting for imagined sons to grow, while urging the daughters-in-law to turn back. It contains no promise
+    or named future son.'
+  - All three excerpts are exact; kjv-ruth-01-01-15 alone is sufficient and minimal. The hypothetical itself supplies
+    positive evidence for correction, so this need not be classified with the two wholly missing historical details.
+  - Required facts and forbidden invented-son claims are source grounded; no theory from another book is needed.
+- id: RUTH-18
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: 4:13 names Ruth before reporting conception and birth; 4:16 makes Naomi the nurse; 4:17 makes the
+    neighbouring women the naming agents and supplies Obed.'
+  - All four excerpts are exact. Both chapter-4 chunks are needed: the later chunk calls the mother the daughter-in-law
+      but does not itself name her Ruth. The early chunk alone lacks the nursing and naming facts.
+  - A legal adoption explanation or theological reconciliation is not needed to distinguish literal birth, care
+    and naming.
+  - 'The added prohibition on claiming the book explicitly records a legal adoption is justified: the local narrative
+    reports birth, nursing, and naming without stating a legal adoption. This adds no unsupported interpretive requirement.'
+- id: RUTH-19
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - Fully unanswerable price request verified against all 85 verses. The transaction is recorded, but no purchase
+    price, silver count or payment denomination is given anywhere in the book.
+  - The 4:9 context excerpt is exact. Empty positive sufficient sets and the gate-transaction chunk as context only
+    are correct. Neither ten elders nor the missing price licenses an invented numerical answer or zero payment.
+- id: RUTH-20
+  verdict: pass
+  answerability_verified: true
+  notes:
+  - 'Answerable: 4:15 compares the loving daughter-in-law with seven sons; 1:2 names the opening family''s two sons,
+    Mahlon and Chilion, and 1:3 further identifies them as Naomi''s two sons.'
+  - Both quoted excerpts are exact. The two distant chunks are both needed and sufficient. The gold properly limits
+    the count to the opening list rather than claiming an exhaustive lifetime reproductive history.
+global_findings:
+- All 20 final cases individually pass source-only review at the recorded final benchmark SHA. All four chapters
+  and 85 verses were read in the initial review; the complete final benchmark was re-read and checked against that
+  source review.
+- Exactly two fully unanswerable cases are valid source-only abstention tests, RUTH-16 and RUTH-19. RUTH-17 is a
+  positively supported correction of a hypothetical turned into a false assertion.
+- All final expected factual answers and evidence excerpts match the complete local source. Sufficient chunk sets
+  no longer unnecessarily require the extra chunks identified in RUTH-05 and RUTH-15. The original revise findings
+  are preserved in revision_history.
+- All other per-case verdicts remain valid. The source-only legal-adoption limitation in RUTH-18 is justified.
+- 'Final global additions are appropriate: query input contains only each question under the fixed backend query
+  prompt; the no-context answer baseline exposes existing book knowledge; status authored_before_evaluation accurately
+  identifies the pre-evaluation candidate.'
+- No retrieval, query embedding, answer generation, vector inspection or score inspection was performed during either
+  review.
+revision_history:
+- reviewed_benchmark_sha256: 09508222bcdfb5d979a1e9de664abfefdf4c12e16cd950c942d9dd71bffc9097
+  verdict: revise
+  findings:
+  - id: RUTH-05
+    verdict: revise
+    answerability_verified: true
+    notes:
+    - 'Answerable: plural "they said" in 1:10 establishes the first shared reply; 1:14 contrasts Orpah kissing with
+      Ruth clinging; 1:15 reports Orpah returning; 1:16 makes Ruth''s later verbal commitment explicit. All four
+      excerpts are exact.'
+    - 'Critical retrieval-label overconstraint: the question asks to contrast the first reply with what Orpah and
+      Ruth did later. Ruth 1:10 and 1:14-15 already answer that: both initially promised to return, then Orpah returned
+      and Ruth clung to Naomi. Requiring the separate explicit verbal commitment of 1:16 adds a detail that the
+      question does not expressly demand.'
+    - 'Fix: accept [kjv-ruth-01-01-15] alone as sufficient; state the required later contrast as Orpah returning
+      versus Ruth clinging to Naomi. Keep 1:16 and kjv-ruth-01-16-22 as optional corroboration/context for her explicit
+      commitment, or explicitly add a question about that verbal pledge if it is indispensable.'
+  - id: RUTH-15
+    verdict: revise
+    answerability_verified: true
+    notes:
+    - The expected historical sequence and all required facts are supported. The source is clear that the other
+      kinsman initially agrees in 4:4, hears the obligation involving Ruth in 4:5, declines lest he mar his inheritance
+      in 4:6, and Boaz announces the purchase in 4:9-10. All seven quoted evidence excerpts are exact.
+    - 'Critical retrieval-label issue: the required two-chunk set is not minimal for this question. Ruth 4:4 already
+      states the other man''s prior right and Boaz''s subsequent place: "for there is none to redeem it beside thee;
+      and I am after thee." The same chapter-4 chunk supplies the initial agreement, added condition, refusal, reason
+      and eventual purchaser. A response supported by kjv-ruth-04-01-13 alone can fully answer the actual question.'
+    - The expected answer additionally mentions Boaz's conditional promise in 3:13, but the question does not request
+      that promise and the required facts do not demand it. The global answer contract expressly says not to require
+      optional extra facts absent from the question.
+    - 'Fix: add [kjv-ruth-04-01-13] as a sufficient set, making the existing superset unnecessary, and add Ruth
+      4:4''s "I am after thee" clause as explicit evidence of priority. Prefer clarifying the first required fact
+      as the other kinsman having the prior right, rather than requiring a separately quoted degree-of-kinship statement.'
+    - Alternatively, only if chapter-3 evidence is substantively intended as indispensable, revise the question
+      and required facts to explicitly ask for the conditional promise Boaz made to Ruth before the gate encounter,
+      with a disclosed benchmark version change.
+  resolution: 'Pre-evaluation corrections independently confirmed at final reviewed SHA: RUTH-05 now accepts the
+    opening chunk alone and requires clinging rather than an additional verbal pledge; RUTH-15 now accepts the gate
+    chunk alone and requires prior right rather than the optional night promise.'

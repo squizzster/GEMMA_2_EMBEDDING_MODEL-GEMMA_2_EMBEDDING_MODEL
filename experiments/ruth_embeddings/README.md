@@ -40,3 +40,7 @@ Gemma produced 8 × 768 vectors. All values are finite and norms are within
 1e-6 of one. Qwen token upper bounds range from 117–622, and Gemma document
 counts from 124–633; shorter chunks preserve chapter boundaries. Loading and
 embedding took approximately 86 seconds for Qwen and 34 seconds for Gemma.
+
+Before query evaluation, use the separately reviewed
+[20-question adversarial benchmark](benchmark/README.md). Its expected answers
+and evidence labels are frozen independently of retrieval results.

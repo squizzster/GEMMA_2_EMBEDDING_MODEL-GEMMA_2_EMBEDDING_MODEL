@@ -1,0 +1,37 @@
+schema_version: 1
+benchmark_id: ruth_kjv_adversarial_v1
+status: frozen_before_evaluation
+frozen_at_utc: '2026-10-27T03:46:40Z'
+benchmark_file: ruth_adversarial_v1.yaml
+benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+source_sha256: 074f52c372cf180a7609e662aeba8677ad67c23e99dd2c15f001812c2e0832e2
+chunk_file_sha256: ebd40afcd052bb87539fe7d9f14147ca244024f3e013db576d5f48a296bd447e
+implementation_base_commit: 9c9d5c7
+question_count: 20
+answerable_count: 18
+fully_unanswerable_count: 2
+obvious_control_count: 3
+reviewer_count: 3
+per_case_final_passes: 60
+fresh_reviewer_without_design_context: independent_final_qa_review
+state_at_freeze: >-
+  The source book and document embeddings already existed. Benchmark question
+  embeddings, query retrieval, answer generation and model-specific tuning had
+  not begun. The final gold labels incorporate source-review corrections,
+  not responses to either model's query results.
+evaluation_started: false
+review_reports:
+  - path: reviews/independent_final_review.yaml
+    sha256: 986f3073a147aa8cf5f8e77858ed94e508d55afbf5dbdb68161bb3320b60fedb
+  - path: reviews/source_evidence_review.yaml
+    sha256: 1482ef6370348aa32c252faaa775c4415c0033ff0277f2d3f263c07ba34344cd
+  - path: reviews/adversarial_fairness_review.yaml
+    sha256: 31b9e9ca6ac065337813df3a0db2a5548b6c5983bdc47dba0212c76867046c4b
+resolved_before_freeze:
+  - RUTH-05 now accepts the single chunk that answers the requested later-action contrast.
+  - RUTH-15 now accepts the single gate-transaction chunk containing all requested facts.
+  - RUTH-18 explicitly excludes an unrecorded legal-adoption assertion as textual fact.
+versioning_rule: >-
+  Preserve this definition and its review history. Disclose and version any
+  substantive future correction; do not silently adjust gold labels or query
+  wording to improve observed model performance.
