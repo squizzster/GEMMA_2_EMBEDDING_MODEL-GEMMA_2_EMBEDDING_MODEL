@@ -5,9 +5,9 @@
 | Project | `GEMMA_2_EMBEDDING_MODEL` |
 | Mode | EXP: rapid, evidence-led experimentation. |
 | Runtime | Linux, Python >=3.12, `uv`; dependencies in `pyproject.toml` and `uv.lock`. |
-| Active operation | Project scaffold initialized; embedding generation pending. |
-| Input selection | Model checkpoint, representative data, and evaluation task are not yet selected. |
+| Active operation | Shared download/embed CLI for Qwen and EmbeddingGemma 2; both passed real inference smoke checks on 2026-10-27. |
+| Input selection | Official Qwen3-Embedding-8B Q5_K_M GGUF; google/embeddinggemma-2 text-only BF16. Revisions/checksum live in models.py. |
 | Generated files | Local-only `models/`, `datasets/`, `artifacts/`, `runtime/`, and `/.tmp.*`. |
 | Instructions | Work only within this project; follow the workspace AGENTS.md and these local guides. |
-| Current direction | Select a checkpoint and run a representative embedding experiment. |
+| Current direction | Start representative user experiments on the RTX 3060 (device 0, 12 GB); default one input and 1,024 tokens. Qwen intentionally reloads per input for batch size 1. |
 | Creative direction | Let observed results guide the next adaptation. |

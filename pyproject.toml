@@ -1,13 +1,18 @@
 [project]
 name = "gemma-2-embedding-model"
 version = "0.1.0"
-description = "Experimental workspace for Gemma 2 embedding model exploration"
+description = "Simple local Qwen and EmbeddingGemma 2 text embedding CLI"
 readme = "README.md"
 authors = [
     { name = "Mark", email = "squizzster@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "huggingface-hub>=2.3.0",
+    "pillow>=13.0.0",
+    "sentence-transformers>=6.2.0",
+    "torchvision>=0.29.1",
+]
 
 [project.scripts]
 gemma-2-embedding-model = "gemma_2_embedding_model:main"
@@ -15,3 +20,13 @@ gemma-2-embedding-model = "gemma_2_embedding_model:main"
 [build-system]
 requires = ["uv_build>=0.12.1,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.17.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=runtime/pytest"

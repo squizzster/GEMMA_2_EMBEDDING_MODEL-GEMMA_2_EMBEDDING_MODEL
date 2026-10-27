@@ -1,2 +1,7 @@
+"""Local text embedding experiments."""
+
+
 def main() -> None:
-    print("GEMMA_2_EMBEDDING_MODEL: EXP workspace initialized; embedding experiments pending.")
+    from .cli import main as cli_main
+
+    cli_main()
