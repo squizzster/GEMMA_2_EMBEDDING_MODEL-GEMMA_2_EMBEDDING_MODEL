@@ -83,7 +83,7 @@ returned finite vectors of the expected dimension with unit L2 norm. Related
 versus unrelated cosine scores were 0.650 / 0.282 for Qwen and 0.889 / 0.699 for
 Gemma. This is a smoke check, not a quality benchmark; scores across backends
 are not directly comparable. Local vectors and the check summary are in
-`artifacts/`. Nine automated contract tests pass.
+`artifacts/`. Fifteen automated contract and retrieval-scoring tests pass.
 
 Official references: [Qwen GGUF model card](https://huggingface.co/Qwen/Qwen3-Embedding-8B-GGUF),
 [EmbeddingGemma 2 model card](https://huggingface.co/google/embeddinggemma-2),

@@ -204,7 +204,9 @@ def validate(*, draft=False):
         if draft
         else "All 60 per-case review verdicts pass; source, benchmark, review and freeze hashes match."
     )
-    print("No embedding, retrieval or answer-generation evaluation performed.")
+    print(
+        "This validator does not run embedding, retrieval or answer-generation evaluation."
+    )
 
 
 if __name__ == "__main__":
