@@ -70,12 +70,17 @@ The first book experiment is [Ruth](experiments/ruth_embeddings/README.md):
 both models. Runs live in `artifacts/embeddings/kjv/ruth/<UTC run id>/`, with
 shared chunks, a source/model manifest, per-backend vectors, and validation.
 
+The [Ruth benchmark](experiments/ruth_embeddings/benchmark/README.md) defines
+20 reviewed questions and supports running one original question against both
+embedding sets. Current tests use only those originals; the separate a/b/c
+wording candidates remain an unapproved draft excluded from testing.
+
 Checks:
 
 ```bash
 uv run pytest -q
-uv run ruff check src tests cli.py
-uv run ruff format --check src tests cli.py
+uv run ruff check src tests cli.py experiments/ruth_embeddings
+uv run ruff format --check src tests cli.py experiments/ruth_embeddings
 ```
 
 Verified on 2026-10-27 with three short texts on this RTX 3060: both backends

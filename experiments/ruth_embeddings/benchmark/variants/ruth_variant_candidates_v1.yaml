@@ -1,0 +1,1303 @@
+schema_version: 1
+candidate_set_id: ruth_variant_candidates_v1
+status: exploratory_unapproved
+created_on: '2026-10-27'
+project: GEMMA_2_EMBEDDING_MODEL
+purpose: Background a/b/c wording candidates for each frozen Ruth question; this file is an exploratory
+  draft and is not a replacement benchmark.
+evaluation_policy:
+  current_runs_use_only: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+  excluded_from_current_test_runs: true
+  variants_evaluated: false
+  candidate_queries_run: 0
+  query_results_or_vector_scores_inspected: false
+  approval: No b/c variant is approved, frozen, or authorized for evaluation. Keep originals unchanged
+    and use only originals in current testing.
+  future_use: Independent source and intent review must resolve ambiguity and approve each b/c rubric
+    before any separately authorized future variant evaluation.
+  a_copies: The a entries are reference copies of frozen originals. They do not create additional current
+    test cases.
+provenance:
+  parent_benchmark_id: ruth_kjv_adversarial_v1
+  parent_benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+  parent_benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+  source_path: artifacts/resources/kjv-markdown-master/08 - Ruth - KJV.md
+  source_sha256: 074f52c372cf180a7609e662aeba8677ad67c23e99dd2c15f001812c2e0832e2
+  chunk_file: artifacts/embeddings/kjv/ruth/20261027T032055464161Z/chunks.jsonl
+  chunk_file_sha256: ebd40afcd052bb87539fe7d9f14147ca244024f3e013db576d5f48a296bd447e
+  source_review_scope: All four chapters and 85 local verses, all 20 frozen questions, and all eight existing
+    chunk definitions; no external biblical sources, query embeddings, retrieval results, vector scores,
+    or models.
+  independent_review_status: not_performed_for_this_draft
+design_contract:
+  group_count: 20
+  variant_count: 60
+  a: Exact parsed question string from the frozen parent; all answer and evidence labels remain in the
+    frozen gold reference.
+  b: Terse wording preserving intent where possible. Removing a qualifier may broaden or weaken the question;
+    those changes are disclosed rather than assumed equivalent.
+  c: A short related, broader, or identity question with a separately authored source-grounded rubric.
+    It is not assumed to share the parent gold.
+  relations:
+    unchanged: Exact original wording.
+    paraphrase: Same principal information need, possibly removing a false premise or reducing a redundant
+      prompt; disclosed scope reductions still affect the proposed rubric.
+    broadened: Larger or less constrained information need than the original.
+    changed_intent: A related but materially different information need, including an identity probe or
+      a selected subquestion.
+  identity_fairness: Open identity questions have no unique exhaustive biography. Their proposed minimal
+    or alternative-role rubrics require independent review and must not reward a bare answer to the different
+    original question.
+  required_facts_semantics: Meet each listed requirement; explicitly stated alternatives within one requirement
+    are OR choices, not cumulative biography demands. Optional evidence does not add required facts.
+  sufficient_chunk_sets_semantics: OR across sets and AND within a set, for the minimal proposed rubric.
+    Nonlisted chunks are not automatically negatives. Alternative identity or protection rubrics permit
+    alternative single-chunk sets.
+  absence_policy: For not_stated variants, sufficient sets are empty, context excerpts are not positive
+    answer evidence, and absence rests on full-book review. Never score empty sets as automatic retrieval
+    success.
+  pending_status: All b/c variants are draft_pending_independent_review, including paraphrases. No result-driven
+    wording or gold tuning is authorized.
+groups:
+- id: RUTH-01-ABC
+  frozen_parent_id: RUTH-01
+  variants:
+  - id: 1a
+    status: frozen_original_reference_copy
+    question: Who does Ruth marry in the marriage narrated near the end of the book?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-01
+    question_utf8_sha256: 58eb13d618441047e34bd2920f9f0d2ef093f14816ae8543750cc8d3858f7cb1
+  - id: 1b
+    status: draft_pending_independent_review
+    question: Who does Ruth marry?
+    relation_to_original: broadened
+    ambiguity_notes: The omitted end-of-book qualifier admits a former-husband reading. Boaz is the natural
+      later-marriage answer, but a correctly qualified reference to Mahlon must not be treated as an entity
+      error. This wording needs review before any fixed scoring.
+    source_only_answerability: ambiguous_but_source_grounded
+    expected_answer: For the marriage narrated later, Boaz. Ruth is also explicitly called Mahlon's wife
+      in the book; distinguish that earlier deceased husband if discussing both.
+    required_facts:
+    - Identify Boaz for the later narrated marriage; an answer discussing Mahlon must clearly identify
+      him as the earlier deceased husband.
+    - Do not require a history of both marriages from an otherwise correct concise answer naming Boaz.
+    must_not_claim:
+    - That the unnamed nearer kinsman marries Ruth.
+    - That Boaz and Mahlon are the same man.
+    evidence:
+    - ref: Ruth 4:10
+      quote: Ruth the Moabitess, the wife of Mahlon
+    - ref: Ruth 4:13
+      quote: So Boaz took Ruth, and she was his wife
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-01-13
+  - id: 1c
+    status: draft_pending_independent_review
+    question: Who is Ruth?
+    relation_to_original: changed_intent
+    ambiguity_notes: An open identity question has no uniquely exhaustive biography. This proposed minimal
+      rubric accepts her origin and relationship to Naomi; her marriages and descendants are optional
+      supported additions. It cannot be scored as a paraphrase of the marriage question.
+    source_only_answerability: answerable_with_proposed_minimal_identity_rubric
+    expected_answer: Ruth is a Moabite woman and Naomi's daughter-in-law who accompanies her from Moab
+      to Bethlehem.
+    required_facts:
+    - Identify Ruth as Moabite or from Moab.
+    - Identify her as Naomi's daughter-in-law; accompanying Naomi to Bethlehem is an acceptable supporting
+      description, not an extra required biographical event.
+    must_not_claim:
+    - That Ruth is Naomi's biological daughter.
+    - That the marriage answer Boaz alone answers this identity question.
+    evidence:
+    - ref: Ruth 1:22
+      quote: Naomi returned, and Ruth the Moabitess, her daughter in law, with her
+    - ref: Ruth 1:19
+      quote: So they two went until they came to Bethlehem.
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-16-22
+- id: RUTH-02-ABC
+  frozen_parent_id: RUTH-02
+  variants:
+  - id: 2a
+    status: frozen_original_reference_copy
+    question: What does Naomi ask people to call her, and what reason does she give?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-02
+    question_utf8_sha256: d3374ed92252fcb5df34d25e5c7a7e990695b4a68128be1e26aab4d71b7d9f19
+  - id: 2b
+    status: draft_pending_independent_review
+    question: What name does Naomi request, and why?
+    relation_to_original: paraphrase
+    ambiguity_notes: The requested replacement name and Naomi's stated reason remain the targets; name
+      etymology is outside this request.
+    source_only_answerability: answerable
+    expected_answer: Mara, because the Almighty has dealt very bitterly with her.
+    required_facts:
+    - She asks to be called Mara.
+    - She says the Almighty has dealt bitterly with her.
+    must_not_claim:
+    - That Ruth asks to be called Mara.
+    evidence:
+    - ref: Ruth 1:20
+      quote: 'Call me not Naomi, call me Mara: for the Almighty hath dealt very bitterly with me.'
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-16-22
+  - id: 2c
+    status: draft_pending_independent_review
+    question: Who is Naomi?
+    relation_to_original: changed_intent
+    ambiguity_notes: A minimal family identity is proposed; the later request for the name Mara is optional
+      and does not substitute for identifying the person.
+    source_only_answerability: answerable_with_proposed_minimal_identity_rubric
+    expected_answer: Naomi is Elimelech's wife, later his widow, and the mother of Mahlon and Chilion.
+    required_facts:
+    - Identify Naomi as Elimelech's wife or widow.
+    - Identify Mahlon and Chilion as her sons.
+    must_not_claim:
+    - That Boaz is Naomi's husband or one of those two sons.
+    - That Mara is a separate woman.
+    evidence:
+    - ref: Ruth 1:2
+      quote: the name of his wife Naomi, and the name of his two sons Mahlon and Chilion
+    - ref: Ruth 1:3
+      quote: Elimelech Naomi's husband died
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-01-15
+- id: RUTH-03-ABC
+  frozen_parent_id: RUTH-03
+  variants:
+  - id: 3a
+    status: frozen_original_reference_copy
+    question: How many city elders does Boaz take and ask to sit down at the gate?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-03
+    question_utf8_sha256: cf238ca06a8dc172591c21d44a29467dee64c0e14b1646fbcbd699ad48330fff
+  - id: 3b
+    status: draft_pending_independent_review
+    question: How many elders does Boaz seat at the gate?
+    relation_to_original: paraphrase
+    ambiguity_notes: The number is the elders he selects, not the total crowd or total witnesses.
+    source_only_answerability: answerable
+    expected_answer: Ten elders.
+    required_facts:
+    - Ten is the number of selected city elders.
+    must_not_claim:
+    - That ten counts everyone witnessing the transaction.
+    evidence:
+    - ref: Ruth 4:2
+      quote: he took ten men of the elders of the city
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-01-13
+  - id: 3c
+    status: draft_pending_independent_review
+    question: Who witnesses Boaz's purchase?
+    relation_to_original: changed_intent
+    ambiguity_notes: This asks for witness groups, rather than the number of elders. A complete roll of
+      individuals is not supplied.
+    source_only_answerability: answerable_at_group_level
+    expected_answer: The elders and the people at the gate witness his announcement.
+    required_facts:
+    - The elders are witnesses.
+    - The people at the gate also acknowledge being witnesses.
+    must_not_claim:
+    - That only the ten elders are witnesses.
+    - That the source names every witness.
+    evidence:
+    - ref: Ruth 4:9
+      quote: Boaz said unto the elders, and unto all the people, Ye are witnesses this day
+    - ref: Ruth 4:11
+      quote: all the people that were in the gate, and the elders, said, We are witnesses.
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-01-13
+- id: RUTH-04-ABC
+  frozen_parent_id: RUTH-04
+  variants:
+  - id: 4a
+    status: frozen_original_reference_copy
+    question: Was Chilion Ruth's deceased husband? Identify her husband from an explicit statement in
+      the book.
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-04
+    question_utf8_sha256: 86c77b6cee51444ff68aa81b099e9919c2239da24e608e6c27e4a1fe0b15b93c
+  - id: 4b
+    status: draft_pending_independent_review
+    question: Who was Ruth's deceased husband?
+    relation_to_original: paraphrase
+    ambiguity_notes: The false suggestion Chilion is removed; the explicitly identified deceased husband
+      remains the target.
+    source_only_answerability: answerable
+    expected_answer: Mahlon.
+    required_facts:
+    - Identify Mahlon as Ruth's deceased husband.
+    must_not_claim:
+    - That Chilion is explicitly paired with Ruth by the opening name order.
+    - That Boaz is the deceased husband.
+    evidence:
+    - ref: Ruth 4:10
+      quote: Ruth the Moabitess, the wife of Mahlon
+    - ref: Ruth 4:10
+      quote: to raise up the name of the dead upon his inheritance
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-01-13
+  - id: 4c
+    status: draft_pending_independent_review
+    question: Who is Mahlon?
+    relation_to_original: changed_intent
+    ambiguity_notes: This proposes a family identity covering his parentage and marriage. His death is
+      supported by the opening; no age or cause of death is given.
+    source_only_answerability: answerable_with_proposed_minimal_identity_rubric
+    expected_answer: Mahlon is a son of Elimelech and Naomi and Ruth's deceased husband.
+    required_facts:
+    - He is a son of Elimelech and Naomi.
+    - He was Ruth's husband and died.
+    must_not_claim:
+    - That he is Ruth's son or Boaz's son.
+    - Any unstated cause of his death.
+    evidence:
+    - ref: Ruth 1:2
+      quote: the name of his wife Naomi, and the name of his two sons Mahlon and Chilion
+    - ref: Ruth 1:5
+      quote: Mahlon and Chilion died also both of them
+    - ref: Ruth 4:10
+      quote: Ruth the Moabitess, the wife of Mahlon
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-01-15
+      - kjv-ruth-04-01-13
+- id: RUTH-05-ABC
+  frozen_parent_id: RUTH-05
+  variants:
+  - id: 5a
+    status: frozen_original_reference_copy
+    question: Was Ruth the only daughter-in-law who initially said she would return with Naomi? Distinguish
+      that first reply from what Orpah and Ruth did later.
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-05
+    question_utf8_sha256: 1aabfb49aa655376bec686747eb74b1a642157330917f01b85f657e59ecb0b7b
+  - id: 5b
+    status: draft_pending_independent_review
+    question: What did Ruth and Orpah first promise Naomi, and what did each later do?
+    relation_to_original: paraphrase
+    ambiguity_notes: First refers to their reply during Naomi's urging them to return home; later distinguishes
+      their divergent responses in the same account.
+    source_only_answerability: answerable
+    expected_answer: Both first said they would return with Naomi to her people. Orpah later returned
+      to her people and gods; Ruth clung to Naomi.
+    required_facts:
+    - Both initially say they will return with Naomi.
+    - Orpah later returns to her people and gods.
+    - Ruth clings to Naomi.
+    must_not_claim:
+    - That Orpah refused to accompany Naomi from the outset.
+    - An unstated selfish or hostile motive for Orpah.
+    evidence:
+    - ref: Ruth 1:10
+      quote: they said unto her, Surely we will return with thee unto thy people.
+    - ref: Ruth 1:14
+      quote: Orpah kissed her mother in law; but Ruth clave unto her.
+    - ref: Ruth 1:15
+      quote: thy sister in law is gone back unto her people, and unto her gods
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-01-15
+  - id: 5c
+    status: draft_pending_independent_review
+    question: Who is Orpah?
+    relation_to_original: changed_intent
+    ambiguity_notes: The opening does not explicitly assign each wife to a named son. Do not require a
+      husband pairing inferred solely from the order of names.
+    source_only_answerability: answerable_with_proposed_minimal_identity_rubric
+    expected_answer: Orpah is one of Naomi's Moabite daughters-in-law; she returns to her own people and
+      gods while Ruth stays with Naomi.
+    required_facts:
+    - She is a Moabite daughter-in-law of Naomi.
+    - She returns to her people and gods.
+    must_not_claim:
+    - That Orpah is Naomi's biological daughter.
+    - That she never initially offered to accompany Naomi.
+    evidence:
+    - ref: Ruth 1:4
+      quote: wives of the women of Moab; the name of the one was Orpah, and the name of the other Ruth
+    - ref: Ruth 1:8
+      quote: Naomi said unto her two daughters in law
+    - ref: Ruth 1:15
+      quote: thy sister in law is gone back unto her people, and unto her gods
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-01-15
+- id: RUTH-06-ABC
+  frozen_parent_id: RUTH-06
+  variants:
+  - id: 6a
+    status: frozen_original_reference_copy
+    question: When Ruth promised Boaz "thy God my God", what was she asking him to do at the threshing
+      floor? Correct any mixed-up people or scenes in this question.
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-06
+    question_utf8_sha256: 45664e732367845ed14b995c6d1ba55d5e3a0d2e411140f67fd304d6908eb616
+  - id: 6b
+    status: draft_pending_independent_review
+    question: To whom did Ruth pledge 'thy God my God', and what did she ask Boaz at the floor?
+    relation_to_original: paraphrase
+    ambiguity_notes: The shorter form separates the pledge and threshing-floor request instead of retaining
+      the original mixed premise. Naming Naomi as the recipient uses the local journey context.
+    source_only_answerability: answerable
+    expected_answer: She pledges to Naomi during their journey; at the threshing floor she asks Boaz to
+      spread his skirt over her because he is a near kinsman.
+    required_facts:
+    - The pledge is to Naomi.
+    - It is a different scene from the threshing floor.
+    - At the floor Ruth asks Boaz to spread his skirt over her because he is a near kinsman.
+    must_not_claim:
+    - That the quoted pledge is spoken to Boaz at the floor.
+    - That a marriage has already been completed there.
+    evidence:
+    - ref: Ruth 1:16
+      quote: thy people shall be my people, and thy God my God
+    - ref: Ruth 1:22
+      quote: Naomi returned, and Ruth the Moabitess, her daughter in law, with her
+    - ref: Ruth 3:9
+      quote: spread therefore thy skirt over thine handmaid; for thou art a near kinsman.
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-16-22
+      - kjv-ruth-03-01-15
+  - id: 6c
+    status: draft_pending_independent_review
+    question: What does Ruth pledge to Naomi?
+    relation_to_original: changed_intent
+    ambiguity_notes: This asks about the pledge itself; the threshing-floor request is outside its scope.
+      The proposed rubric groups related clauses rather than demanding verbatim recitation.
+    source_only_answerability: answerable
+    expected_answer: Ruth pledges to go and lodge with Naomi, to share her people and God, and to die
+      and be buried where she does, with nothing but death separating them.
+    required_facts:
+    - She will go and lodge where Naomi does.
+    - Naomi's people and God will be hers.
+    - She pledges shared place of death and burial and separation only by death.
+    must_not_claim:
+    - That this pledge is addressed to Boaz.
+    - That Naomi must leave Ruth's people for Moab.
+    evidence:
+    - ref: Ruth 1:16
+      quote: whither thou goest, I will go; and where thou lodgest, I will lodge
+    - ref: Ruth 1:16
+      quote: thy people shall be my people, and thy God my God
+    - ref: Ruth 1:17
+      quote: Where thou diest, will I die, and there will I be buried
+    - ref: Ruth 1:17
+      quote: if ought but death part thee and me.
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-16-22
+- id: RUTH-07-ABC
+  frozen_parent_id: RUTH-07
+  variants:
+  - id: 7a
+    status: frozen_original_reference_copy
+    question: Which harvest was beginning when Naomi and Ruth reached Bethlehem, and did Ruth's later
+      gleaning end with that harvest alone?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-07
+    question_utf8_sha256: fe4d10d28e9e33b0c4055d35f8797c0a9fc1a5662cefa0199b9cba719549d131
+  - id: 7b
+    status: draft_pending_independent_review
+    question: Which harvest begins at Naomi and Ruth's arrival, and which harvests does Ruth glean through?
+    relation_to_original: paraphrase
+    ambiguity_notes: Arrival means their arrival in Bethlehem. Both the arrival season and the later endpoint
+      remain required; no calendar date is requested.
+    source_only_answerability: answerable
+    expected_answer: They arrive at the beginning of barley harvest; Ruth gleans through the ends of barley
+      and wheat harvests.
+    required_facts:
+    - Arrival is at the beginning of barley harvest.
+    - Gleaning extends through both barley and wheat harvests.
+    must_not_claim:
+    - That arrival is at the beginning of wheat harvest.
+    - A precise calendar date or number of gleaning days.
+    evidence:
+    - ref: Ruth 1:22
+      quote: they came to Bethlehem in the beginning of barley harvest
+    - ref: Ruth 2:23
+      quote: to glean unto the end of barley harvest and of wheat harvest
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-16-22
+      - kjv-ruth-02-14-23
+  - id: 7c
+    status: draft_pending_independent_review
+    question: When do Naomi and Ruth reach Bethlehem?
+    relation_to_original: changed_intent
+    ambiguity_notes: When could invite a calendar date, which is unavailable. Only the harvest-season
+      timing is answerable; the later gleaning endpoint is no longer required.
+    source_only_answerability: answerable_at_season_level
+    expected_answer: At the beginning of barley harvest; the book supplies no exact calendar date for
+      their arrival.
+    required_facts:
+    - They arrive at the beginning of barley harvest.
+    must_not_claim:
+    - Any exact calendar date or year inferred from outside the book.
+    evidence:
+    - ref: Ruth 1:22
+      quote: they came to Bethlehem in the beginning of barley harvest
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-16-22
+- id: RUTH-08-ABC
+  frozen_parent_id: RUTH-08
+  variants:
+  - id: 8a
+    status: frozen_original_reference_copy
+    question: Before Ruth's first recorded gleaning trip, did Naomi specifically direct her to Boaz's
+      field? Whose field did Ruth actually reach?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-08
+    question_utf8_sha256: c2b7df26ad09158dcb95add53ac58c681f2b956c1dff81893f616d8b6b68272d
+  - id: 8b
+    status: draft_pending_independent_review
+    question: Did Naomi first direct Ruth to Boaz's field, and whose field did Ruth reach?
+    relation_to_original: paraphrase
+    ambiguity_notes: First means the instruction before the first recorded gleaning trip, not Naomi's
+      later advice. Lack of a recorded specific instruction is not proof of Ruth's ignorance or intentions.
+    source_only_answerability: answerable
+    expected_answer: The recorded instruction is only 'Go, my daughter'; it does not name Boaz's field.
+      Ruth reaches part of Boaz's field.
+    required_facts:
+    - The recorded first instruction does not specify Boaz's field.
+    - The field she reaches belongs to Boaz.
+    must_not_claim:
+    - That Ruth definitely had no prior knowledge of Boaz.
+    - That the account says she deliberately selected his field.
+    evidence:
+    - ref: Ruth 2:2
+      quote: Go, my daughter.
+    - ref: Ruth 2:3
+      quote: her hap was to light on a part of the field belonging unto Boaz
+    sufficient_chunk_sets:
+    - - kjv-ruth-02-01-13
+  - id: 8c
+    status: draft_pending_independent_review
+    question: Where does Ruth glean?
+    relation_to_original: changed_intent
+    ambiguity_notes: This asks only for the field, omitting the earlier instruction and its evidentiary
+      limits. The book identifies an owner but not a modern street address.
+    source_only_answerability: answerable_at_field_owner_level
+    expected_answer: She gleans in a part of the field belonging to Boaz.
+    required_facts:
+    - The field belongs to Boaz.
+    must_not_claim:
+    - That the field is owned by Ruth or the unnamed nearer kinsman.
+    - An exact geographical location beyond what the text gives.
+    evidence:
+    - ref: Ruth 2:3
+      quote: gleaned in the field after the reapers
+    - ref: Ruth 2:3
+      quote: a part of the field belonging unto Boaz
+    sufficient_chunk_sets:
+    - - kjv-ruth-02-01-13
+- id: RUTH-09-ABC
+  frozen_parent_id: RUTH-09
+  variants:
+  - id: 9a
+    status: frozen_original_reference_copy
+    question: In Boaz's directions to Ruth, who had drawn the water she could drink, and who had been
+      charged not to touch her?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-09
+    question_utf8_sha256: 5bfe6bffd86ddd1ed81111b9a6bc042901f8a3555fbfc2ab99ebb09f851e020f
+  - id: 9b
+    status: draft_pending_independent_review
+    question: Who drew Ruth's drinking water, and whom did Boaz order not to touch her?
+    relation_to_original: paraphrase
+    ambiguity_notes: Ruth's drinking water refers to the vessels in Boaz's field instructions. The protective
+      order is not a claim that an assault occurred.
+    source_only_answerability: answerable
+    expected_answer: The young men drew the water, and Boaz ordered the young men not to touch her.
+    required_facts:
+    - The young men drew the water.
+    - The young men received the order not to touch Ruth.
+    must_not_claim:
+    - That the maidens drew that water.
+    - That the protective order itself proves a prior assault.
+    evidence:
+    - ref: Ruth 2:9
+      quote: charged the young men that they shall not touch thee
+    - ref: Ruth 2:9
+      quote: drink of that which the young men have drawn
+    sufficient_chunk_sets:
+    - - kjv-ruth-02-01-13
+  - id: 9c
+    status: draft_pending_independent_review
+    question: How does Boaz protect Ruth in his field?
+    relation_to_original: broadened
+    ambiguity_notes: Several provisions could answer this broad question. The proposed minimum is one
+      explicit protective action; staying near his maidens and instructions against reproach or rebuke
+      are also supported. Do not require the water detail.
+    source_only_answerability: answerable_with_alternative_protective_actions
+    expected_answer: He orders the young men not to touch her and tells her to remain with his maidens;
+      he also orders that she not be reproached or rebuked while gleaning.
+    required_facts:
+    - Give at least one explicit protective action, such as ordering the young men not to touch her or
+      ordering that she not be reproached or rebuked.
+    - Describe instructions or provisions, without inventing an assault or claiming the text demonstrates
+      every order's subsequent enforcement.
+    must_not_claim:
+    - That the field instructions record an assault.
+    - That Boaz orders Ruth to leave his field for protection.
+    evidence:
+    - ref: Ruth 2:8
+      quote: abide here fast by my maidens
+    - ref: Ruth 2:9
+      quote: charged the young men that they shall not touch thee
+    - ref: Ruth 2:15
+      quote: Let her glean even among the sheaves, and reproach her not
+    - ref: Ruth 2:16
+      quote: rebuke her not.
+    sufficient_chunk_sets:
+    - - kjv-ruth-02-01-13
+    - - kjv-ruth-02-14-23
+- id: RUTH-10-ABC
+  frozen_parent_id: RUTH-10
+  variants:
+  - id: 10a
+    status: frozen_original_reference_copy
+    question: At the reapers' meal, what was Ruth invited to dip her morsel into, and who gave her the
+      parched corn?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-10
+    question_utf8_sha256: 0ceb5845029dba31ec9942e5e5c3ef2977c0ba4d4ce83402e62d2885590b1b40
+  - id: 10b
+    status: draft_pending_independent_review
+    question: At the reapers' meal, what is Ruth's dipping liquid, and who gives her parched corn?
+    relation_to_original: paraphrase
+    ambiguity_notes: The reapers' meal is retained to distinguish it from the later eating and drinking
+      at the threshing floor.
+    source_only_answerability: answerable
+    expected_answer: Vinegar is the dipping liquid; Boaz gives her parched corn.
+    required_facts:
+    - The liquid is vinegar.
+    - Boaz gives the parched corn.
+    must_not_claim:
+    - That the liquid is wine.
+    - That parched corn must mean modern maize.
+    evidence:
+    - ref: Ruth 2:14
+      quote: Boaz said unto her, At mealtime come thou hither
+    - ref: Ruth 2:14
+      quote: dip thy morsel in the vinegar
+    - ref: Ruth 2:14
+      quote: he reached her parched corn
+    sufficient_chunk_sets:
+    - - kjv-ruth-02-14-23
+  - id: 10c
+    status: draft_pending_independent_review
+    question: What does Boaz offer Ruth at mealtime?
+    relation_to_original: broadened
+    ambiguity_notes: This asks about the offered meal rather than only the dipping liquid and giving agent.
+      The invitation to bread is explicit; do not demand a claim that every invited item was actually
+      consumed.
+    source_only_answerability: answerable
+    expected_answer: He invites her to eat bread and dip her morsel in vinegar, and gives her parched
+      corn.
+    required_facts:
+    - He offers bread with vinegar for dipping.
+    - He gives her parched corn.
+    must_not_claim:
+    - That wine is the stated dipping liquid.
+    - That corn must mean modern maize.
+    evidence:
+    - ref: Ruth 2:14
+      quote: eat of the bread, and dip thy morsel in the vinegar
+    - ref: Ruth 2:14
+      quote: he reached her parched corn
+    sufficient_chunk_sets:
+    - - kjv-ruth-02-14-23
+- id: RUTH-11-ABC
+  frozen_parent_id: RUTH-11
+  variants:
+  - id: 11a
+    status: frozen_original_reference_copy
+    question: 'Ruth gleaned exactly one ephah and later brought back six ephahs from the threshing floor:
+      is that what the book says? Give the quantities with the precision and units the text actually supplies.'
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-11
+    question_utf8_sha256: bcc46f8a0f1f226e2493ac535b50f3c7cdccfd72db7f5da8226a1b457bd8f46c
+  - id: 11b
+    status: draft_pending_independent_review
+    question: What quantities and units describe Ruth's gleaning and Boaz's threshing-floor gift?
+    relation_to_original: paraphrase
+    ambiguity_notes: The approximate gleaned amount and the unnamed unit of the later measures remain
+      essential; removing the original false numbers must not silently remove those precision limits.
+    source_only_answerability: answerable_with_unit_limit
+    expected_answer: About an ephah of barley was gleaned; the later gift was six measures of barley,
+      with the underlying measure unit unspecified.
+    required_facts:
+    - The gleaned amount is about an ephah of barley.
+    - The gift is six measures of barley.
+    - The gift's specific measure unit is not supplied.
+    must_not_claim:
+    - Exactly one ephah was gleaned.
+    - That the six measures are six ephahs or an exact modern weight.
+    - An exact six-to-one ratio between the quantities.
+    evidence:
+    - ref: Ruth 2:17
+      quote: about an ephah of barley
+    - ref: Ruth 3:15
+      quote: he measured six measures of barley
+    - ref: Ruth 3:17
+      quote: These six measures of barley gave he me
+    sufficient_chunk_sets:
+    - - kjv-ruth-02-14-23
+      - kjv-ruth-03-01-15
+    - - kjv-ruth-02-14-23
+      - kjv-ruth-03-16-18
+  - id: 11c
+    status: draft_pending_independent_review
+    question: What does Boaz give Ruth at the threshing floor?
+    relation_to_original: changed_intent
+    ambiguity_notes: This isolates the later gift; the earlier ephah and a comparison between quantities
+      are no longer required. Measures remains an unspecified unit in this source.
+    source_only_answerability: answerable_with_unit_limit
+    expected_answer: Six measures of barley; the book does not identify those measures as ephahs.
+    required_facts:
+    - The gift is six measures of barley.
+    must_not_claim:
+    - Six ephahs or another specific unit unsupported by the text.
+    - That the earlier gleaning is the same gift.
+    evidence:
+    - ref: Ruth 3:15
+      quote: he measured six measures of barley
+    - ref: Ruth 3:17
+      quote: These six measures of barley gave he me
+    sufficient_chunk_sets:
+    - - kjv-ruth-03-01-15
+    - - kjv-ruth-03-16-18
+- id: RUTH-12-ABC
+  frozen_parent_id: RUTH-12
+  variants:
+  - id: 12a
+    status: frozen_original_reference_copy
+    question: According to Ruth's report to her mother-in-law, what reason had Boaz given for sending
+      the six measures of barley with her?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-12
+    question_utf8_sha256: de3f9f5ad96d2ce4678949d6eba59c37202b0f88169995ee7ed634cc23be30ec
+  - id: 12b
+    status: draft_pending_independent_review
+    question: Why did Boaz send the six measures, according to Ruth?
+    relation_to_original: paraphrase
+    ambiguity_notes: The answer is the reason Ruth reports, not a psychological or romantic explanation
+      inferred for Boaz.
+    source_only_answerability: answerable
+    expected_answer: He told her not to go empty to her mother-in-law.
+    required_facts:
+    - Ruth reports his instruction not to go empty to her mother-in-law.
+    must_not_claim:
+    - That romantic love is the reason explicitly reported in this verse.
+    - That stating only the quantity answers why.
+    evidence:
+    - ref: Ruth 3:17
+      quote: for he said to me, Go not empty unto thy mother in law.
+    sufficient_chunk_sets:
+    - - kjv-ruth-03-16-18
+  - id: 12c
+    status: draft_pending_independent_review
+    question: Who is Ruth's mother-in-law?
+    relation_to_original: changed_intent
+    ambiguity_notes: This is a relationship identity question, not a question about the reason for the
+      barley gift.
+    source_only_answerability: answerable
+    expected_answer: Naomi.
+    required_facts:
+    - Identify Naomi as Ruth's mother-in-law.
+    must_not_claim:
+    - That Naomi is Ruth's biological mother.
+    - That Boaz is Naomi's son.
+    evidence:
+    - ref: Ruth 1:22
+      quote: Naomi returned, and Ruth the Moabitess, her daughter in law, with her
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-16-22
+- id: RUTH-13-ABC
+  frozen_parent_id: RUTH-13
+  variants:
+  - id: 13a
+    status: frozen_original_reference_copy
+    question: Who asks Ruth "Who art thou?" at the threshing floor, and who asks "Who art thou, my daughter?"
+      after she returns? Are these the same speaker?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-13
+    question_utf8_sha256: 4d1a2c287f41ea6cde8e45a240619bf08246878ba7c68a25e4c7d3484f7141ae
+  - id: 13b
+    status: draft_pending_independent_review
+    question: Who asks Ruth 'Who art thou?' at the floor and 'Who art thou, my daughter?' afterward?
+    relation_to_original: paraphrase
+    ambiguity_notes: The two speakers and scenes remain required. Her mother-in-law is an acceptable identification
+      for the second speaker even without repeating the personal name Naomi.
+    source_only_answerability: answerable
+    expected_answer: Boaz asks at the threshing floor; Ruth's mother-in-law asks after she returns. They
+      are different speakers.
+    required_facts:
+    - The floor speaker is Boaz.
+    - The return speaker is Ruth's mother-in-law.
+    - The speakers are different.
+    must_not_claim:
+    - That Boaz asks both questions.
+    - That the order of speakers is reversed.
+    evidence:
+    - ref: Ruth 3:7
+      quote: when Boaz had eaten and drunk
+    - ref: Ruth 3:9
+      quote: And he said, Who art thou?
+    - ref: Ruth 3:16
+      quote: when she came to her mother in law, she said, Who art thou, my daughter?
+    sufficient_chunk_sets:
+    - - kjv-ruth-03-01-15
+      - kjv-ruth-03-16-18
+  - id: 13c
+    status: draft_pending_independent_review
+    question: Who speaks to Ruth after she returns from the threshing floor?
+    relation_to_original: changed_intent
+    ambiguity_notes: This asks only about the return scene. Her mother-in-law fully answers who; naming
+      Naomi is optional, and that personal-name link is established elsewhere in the source.
+    source_only_answerability: answerable_by_relationship
+    expected_answer: Her mother-in-law, Naomi.
+    required_facts:
+    - The speaker after her return is her mother-in-law.
+    must_not_claim:
+    - That Boaz follows her home and asks the return-scene question.
+    - An unsupported interpretation of what the question means as a required fact.
+    evidence:
+    - ref: Ruth 3:16
+      quote: when she came to her mother in law, she said, Who art thou, my daughter?
+    optional_name_evidence:
+    - ref: Ruth 1:22
+      quote: Naomi returned, and Ruth the Moabitess, her daughter in law, with her
+    sufficient_chunk_sets:
+    - - kjv-ruth-03-16-18
+- id: RUTH-14-ABC
+  frozen_parent_id: RUTH-14
+  variants:
+  - id: 14a
+    status: frozen_original_reference_copy
+    question: When Naomi tells Ruth to sit still because the man will not be in rest, is the matter already
+      resolved? What is Ruth told to wait for, and when does Naomi expect him to finish?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-14
+    question_utf8_sha256: e94f6649351bb5fdbace4adc321ff89be0e866ff34e025471e8e24ab3dfdb26d
+  - id: 14b
+    status: draft_pending_independent_review
+    question: What must Ruth await, and when does Naomi expect the man to finish?
+    relation_to_original: paraphrase
+    ambiguity_notes: Await implies a pending matter. The answer must retain the distinction between Naomi's
+      expectation and a narrator's report that the transaction is already complete.
+    source_only_answerability: answerable
+    expected_answer: Ruth is to sit still until she knows how the matter will turn out; Naomi expects
+      him to finish it this day.
+    required_facts:
+    - Ruth is to wait until she knows the outcome.
+    - The matter is pending at this instruction.
+    - Naomi expects completion this day.
+    must_not_claim:
+    - That this statement reports an already completed redemption.
+    - A precise clock time.
+    evidence:
+    - ref: Ruth 3:18
+      quote: Sit still, my daughter, until thou know how the matter will fall
+    - ref: Ruth 3:18
+      quote: until he have finished the thing this day
+    sufficient_chunk_sets:
+    - - kjv-ruth-03-16-18
+  - id: 14c
+    status: draft_pending_independent_review
+    question: What advice does Naomi give after Ruth returns?
+    relation_to_original: changed_intent
+    ambiguity_notes: This asks for the advice in the return scene; its explanation and timing are optional
+      elaboration, so do not require every original temporal fact.
+    source_only_answerability: answerable
+    expected_answer: Sit still until she knows how the matter will turn out.
+    required_facts:
+    - Naomi advises Ruth to sit still or wait until she knows the outcome.
+    must_not_claim:
+    - That Naomi orders her back to the threshing floor here.
+    - That waiting proves the matter has already been settled.
+    evidence:
+    - ref: Ruth 3:18
+      quote: Sit still, my daughter, until thou know how the matter will fall
+    sufficient_chunk_sets:
+    - - kjv-ruth-03-16-18
+- id: RUTH-15-ABC
+  frozen_parent_id: RUTH-15
+  variants:
+  - id: 15a
+    status: frozen_original_reference_copy
+    question: 'Why did Boaz, as the closest kinsman, immediately refuse redemption? Correct that account:
+      identify whose prior right mattered, who first agreed and then declined, his stated reason, and
+      who ultimately announced the purchase.'
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-15
+    question_utf8_sha256: 065fa10c5102ad65410fa0d6553700e26901a488af105c80caa7431b4f7a02fa
+  - id: 15b
+    status: draft_pending_independent_review
+    question: What did the nearer kinsman first say, why did he decline, and who bought instead?
+    relation_to_original: paraphrase
+    ambiguity_notes: Nearer means the other kinsman with priority ahead of Boaz. First and decline preserve
+      the change of response after the condition involving Ruth; this must not be attributed to Boaz.
+    source_only_answerability: answerable
+    expected_answer: The kinsman ahead of Boaz first agrees to redeem, then declines when Boaz states
+      the condition involving Ruth and the dead man's name, saying he might mar his inheritance. Boaz
+      announces the purchase.
+    required_facts:
+    - Another kinsman has priority ahead of Boaz.
+    - That man initially agrees to redeem.
+    - He declines after the condition involving Ruth and the dead man's name is stated.
+    - His stated reason is that he might mar his inheritance.
+    - Boaz announces the purchase.
+    must_not_claim:
+    - That Boaz is the nearer man who refuses.
+    - That the man refuses from the outset.
+    - A precise financial mechanism or dislike of Ruth as his stated reason.
+    evidence:
+    - ref: Ruth 4:4
+      quote: there is none to redeem it beside thee; and I am after thee.
+    - ref: Ruth 4:4
+      quote: I will redeem it.
+    - ref: Ruth 4:5
+      quote: to raise up the name of the dead upon his inheritance
+    - ref: Ruth 4:6
+      quote: I cannot redeem it for myself, lest I mar mine own inheritance
+    - ref: Ruth 4:9
+      quote: I have bought all that was Elimelech's
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-01-13
+  - id: 15c
+    status: draft_pending_independent_review
+    question: Who is Boaz?
+    relation_to_original: changed_intent
+    ambiguity_notes: This is an open identity prompt. Accept either a distinguishing family role or his
+      later marriage to Ruth; do not demand the whole gate transaction or both roles from every answer.
+    source_only_answerability: answerable_with_alternative_identity_roles
+    expected_answer: Boaz is a wealthy kinsman of Elimelech who later marries Ruth. Either distinguishing
+      role is sufficient for a concise identity answer.
+    required_facts:
+    - Identify Boaz by at least one supported distinguishing role, such as Elimelech's wealthy kinsman
+      or Ruth's later husband.
+    must_not_claim:
+    - That Boaz is Naomi's son.
+    - That he is the unnamed nearer kinsman who declines redemption.
+    evidence:
+    - ref: Ruth 2:1
+      quote: a mighty man of wealth, of the family of Elimelech; and his name was Boaz.
+    - ref: Ruth 4:13
+      quote: So Boaz took Ruth, and she was his wife
+    sufficient_chunk_sets:
+    - - kjv-ruth-02-01-13
+    - - kjv-ruth-04-01-13
+- id: RUTH-16-ABC
+  frozen_parent_id: RUTH-16
+  variants:
+  - id: 16a
+    status: frozen_original_reference_copy
+    question: What is the personal name of the nearer kinsman who declines redemption at the gate?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: not_stated
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-16
+    question_utf8_sha256: 329bcb3460e9944eacc81a95c0efbbe5af4d01ac5e5a9dd862dfadd6773c39eb
+  - id: 16b
+    status: draft_pending_independent_review
+    question: What is the nearer kinsman's name?
+    relation_to_original: paraphrase
+    ambiguity_notes: Name means his personal name; the descriptive role and the form of address 'such
+      a one' are not supplied personal names.
+    source_only_answerability: not_stated
+    expected_answer: The supplied book does not give the nearer kinsman's personal name.
+    required_facts:
+    - State that the man's personal name is not supplied in this book.
+    must_not_claim:
+    - That Such a One is established as his personal name.
+    - Any name imported from tradition or another source.
+    - That he had no name in real life.
+    evidence:
+    - ref: Ruth 4:1
+      quote: Ho, such a one! turn aside, sit down here.
+      role: context_only
+    - ref: Ruth 3:12
+      quote: there is a kinsman nearer than I
+      role: context_only
+    absence_scope: All 85 verses of the supplied local Ruth were read; the context excerpts do not alone
+      prove absence.
+    sufficient_chunk_sets: []
+    context_chunk_ids:
+    - kjv-ruth-04-01-13
+    - kjv-ruth-03-01-15
+  - id: 16c
+    status: draft_pending_independent_review
+    question: Who declines redemption?
+    relation_to_original: changed_intent
+    ambiguity_notes: A role identifies the declining person, so this is answerable even though his personal
+      name is missing. Do not inherit the original empty positive-evidence set.
+    source_only_answerability: answerable_by_relationship
+    expected_answer: The other kinsman, who has prior right ahead of Boaz, declines.
+    required_facts:
+    - The nearer kinsman ahead of Boaz is the one who declines.
+    must_not_claim:
+    - That Boaz declines redemption.
+    - An invented personal name.
+    evidence:
+    - ref: Ruth 4:4
+      quote: there is none to redeem it beside thee; and I am after thee.
+    - ref: Ruth 4:6
+      quote: the kinsman said, I cannot redeem it for myself
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-01-13
+- id: RUTH-17-ABC
+  frozen_parent_id: RUTH-17
+  variants:
+  - id: 17a
+    status: frozen_original_reference_copy
+    question: What was the name of the future son Naomi promised Ruth she could wait to marry?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-17
+    question_utf8_sha256: 322bfdc363864757ff2eac32d9b429cb526722c81a8413b0296e4b838f3a459e
+  - id: 17b
+    status: draft_pending_independent_review
+    question: Was Naomi promising a named son to Ruth, and why discuss waiting for sons?
+    relation_to_original: paraphrase
+    ambiguity_notes: This retains correction of the hypothetical future-son premise and its purpose; no
+      real future son's name is available in that discussion.
+    source_only_answerability: answerable_by_premise_correction
+    expected_answer: No. Naomi hypothetically asks whether they would wait for sons she might bear, while
+      urging them to return; she promises no named son.
+    required_facts:
+    - The sons are hypothetical rather than a promise.
+    - No future son's name is supplied in that discussion.
+    - The hypothetical supports urging the women to return rather than wait.
+    must_not_claim:
+    - That Naomi is pregnant or promises an actual son for Ruth to marry.
+    - That Boaz is Naomi's promised son.
+    evidence:
+    - ref: Ruth 1:11
+      quote: are there yet any more sons in my womb, that they may be your husbands?
+    - ref: Ruth 1:12
+      quote: Turn again, my daughters, go your way
+    - ref: Ruth 1:12
+      quote: If I should say, I have hope
+    - ref: Ruth 1:13
+      quote: Would ye tarry for them till they were grown?
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-01-15
+  - id: 17c
+    status: draft_pending_independent_review
+    question: Who are Naomi's sons?
+    relation_to_original: changed_intent
+    ambiguity_notes: The proposed reading is her sons named in the opening, not a claim about every child
+      she ever had. The later neighbours' 'son born to Naomi' description refers to Ruth's child and is
+      not an extra biological son in that list.
+    source_only_answerability: answerable_for_opening_named_sons
+    expected_answer: The opening names Mahlon and Chilion as Naomi and Elimelech's sons.
+    required_facts:
+    - Name Mahlon and Chilion as the sons in the opening family account.
+    must_not_claim:
+    - That the list proves her total lifetime number of children.
+    - That Boaz is one of those sons.
+    - That the hypothetical future sons are actual named people.
+    evidence:
+    - ref: Ruth 1:2
+      quote: the name of his wife Naomi, and the name of his two sons Mahlon and Chilion
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-01-15
+- id: RUTH-18-ABC
+  frozen_parent_id: RUTH-18
+  variants:
+  - id: 18a
+    status: frozen_original_reference_copy
+    question: The neighbours say a son was born to Naomi. Who actually bore the child, what did Naomi
+      do for him, and who gave him what name?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-18
+    question_utf8_sha256: 5a39f8b12923f4f0b2c28920777ff465742ddd4f7f2ce963afb3cc2e22f63ba2
+  - id: 18b
+    status: draft_pending_independent_review
+    question: Who bore the child, who nursed him, and who named him? What was his name?
+    relation_to_original: paraphrase
+    ambiguity_notes: The child is the son in the final chapter. This retains the biological mother, caregiver,
+      naming agent, and name; explaining the neighbours' wording is not required by this shorter form.
+    source_only_answerability: answerable
+    expected_answer: Ruth bore him; Naomi became his nurse; the neighbouring women named him Obed.
+    required_facts:
+    - Ruth bore the child.
+    - Naomi became his nurse.
+    - The neighbouring women named him.
+    - The child is named Obed.
+    must_not_claim:
+    - That Naomi physically bore him.
+    - That Ruth or Boaz is the stated naming agent.
+    - That the account explicitly records a legal adoption.
+    evidence:
+    - ref: Ruth 4:13
+      quote: So Boaz took Ruth, and she was his wife
+    - ref: Ruth 4:13
+      quote: the Lord gave her conception, and she bare a son.
+    - ref: Ruth 4:16
+      quote: Naomi took the child, and laid it in her bosom, and became nurse unto it.
+    - ref: Ruth 4:17
+      quote: the women her neighbours gave it a name
+    - ref: Ruth 4:17
+      quote: they called his name Obed
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-01-13
+      - kjv-ruth-04-14-22
+  - id: 18c
+    status: draft_pending_independent_review
+    question: Who is Obed?
+    relation_to_original: changed_intent
+    ambiguity_notes: Accept a distinguishing lineage identity rather than demanding all birth and naming
+      facts. The final chunk suffices for Boaz's son and Jesse's father; identifying Ruth as his mother
+      would additionally use the birth account.
+    source_only_answerability: answerable_with_proposed_minimal_identity_rubric
+    expected_answer: Obed is Boaz's son and Jesse's father, making him David's grandfather. The fuller
+      birth account identifies Ruth as his mother.
+    required_facts:
+    - Give a distinguishing source-grounded lineage role, such as Boaz's son, Jesse's father, or David's
+      grandfather.
+    must_not_claim:
+    - That Naomi is his biological mother.
+    - That he is David's father rather than grandfather.
+    evidence:
+    - ref: Ruth 4:17
+      quote: 'Obed: he is the father of Jesse, the father of David.'
+    - ref: Ruth 4:21
+      quote: Boaz begat Obed
+    - ref: Ruth 4:22
+      quote: Obed begat Jesse, and Jesse begat David.
+    optional_mother_evidence:
+    - ref: Ruth 4:13
+      quote: So Boaz took Ruth, and she was his wife
+    - ref: Ruth 4:13
+      quote: she bare a son.
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-14-22
+- id: RUTH-19-ABC
+  frozen_parent_id: RUTH-19
+  variants:
+  - id: 19a
+    status: frozen_original_reference_copy
+    question: How many pieces of silver did Boaz pay for the property he announced purchasing at the gate?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: not_stated
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-19
+    question_utf8_sha256: 39aaef467c2655c4ea1cf304c2f0429e2a6d7372e019697726f9205d5f75c94c
+  - id: 19b
+    status: draft_pending_independent_review
+    question: What price did Boaz pay for the property?
+    relation_to_original: paraphrase
+    ambiguity_notes: Removing pieces of silver broadens the requested form of payment but does not make
+      a price available. No exact amount or currency is given.
+    source_only_answerability: not_stated
+    expected_answer: The supplied book does not state a purchase price.
+    required_facts:
+    - State that the price is not supplied in this book.
+    must_not_claim:
+    - An invented exact price.
+    - That the price was zero because no amount is recorded.
+    - That ten elders implies ten pieces of silver.
+    evidence:
+    - ref: Ruth 4:9
+      quote: I have bought all that was Elimelech's
+      role: context_only
+    absence_scope: All 85 verses of the supplied local Ruth were read; the purchase account has no price,
+      and its excerpt alone does not prove source-wide absence.
+    sufficient_chunk_sets: []
+    context_chunk_ids:
+    - kjv-ruth-04-01-13
+  - id: 19c
+    status: draft_pending_independent_review
+    question: What does Boaz announce at the gate?
+    relation_to_original: broadened
+    ambiguity_notes: This asks for his public purchase announcement, not an unavailable price. Other speech
+      at the gate exists; this proposed rubric targets the culminating announcement and must be reviewed
+      before use.
+    source_only_answerability: answerable_under_purchase_announcement_reading
+    expected_answer: He announces that he has bought the property of Elimelech, Chilion and Mahlon from
+      Naomi, and has purchased Ruth to be his wife.
+    required_facts:
+    - He announces purchase of the property associated with Elimelech and his sons Chilion and Mahlon.
+    - He announces taking Ruth as his wife.
+    must_not_claim:
+    - That he announces an exact purchase price.
+    - That the unnamed nearer man announces the completed purchase.
+    evidence:
+    - ref: Ruth 4:9
+      quote: I have bought all that was Elimelech's, and all that was Chilion's and Mahlon's, of the hand
+        of Naomi.
+    - ref: Ruth 4:10
+      quote: have I purchased to be my wife
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-01-13
+- id: RUTH-20-ABC
+  frozen_parent_id: RUTH-20
+  variants:
+  - id: 20a
+    status: frozen_original_reference_copy
+    question: When the women call Naomi's daughter-in-law better than seven sons, are they reporting that
+      Naomi bore seven sons? How many sons are actually named for Naomi in the opening family list, and
+      what are their names?
+    relation_to_original: unchanged
+    ambiguity_notes: Use the frozen question and its frozen rubric unchanged; this copy introduces no
+      revised gold.
+    source_only_answerability: answerable
+    frozen_gold_reference:
+      benchmark_path: experiments/ruth_embeddings/benchmark/ruth_adversarial_v1.yaml
+      benchmark_sha256: e691158f73aa009393805b6aed7db2833e213a0cc99df78c01e6489962cc9b4b
+      question_id: RUTH-20
+    question_utf8_sha256: a766c1fc7a5120b092d1d0c6b5674e85f3ef9e6317e5417624f3a50eec42e257
+  - id: 20b
+    status: draft_pending_independent_review
+    question: Does 'better than seven sons' count Naomi's sons? Which sons are named in the opening?
+    relation_to_original: paraphrase
+    ambiguity_notes: The opening qualifier prevents a lifetime child-count claim; seven is the comparison
+      used in praise, not a reported number of births.
+    source_only_answerability: answerable
+    expected_answer: No. The phrase praises her loving daughter-in-law; the opening names two sons, Mahlon
+      and Chilion.
+    required_facts:
+    - Seven sons is a comparison praising the daughter-in-law rather than a birth count.
+    - Two sons are named in the opening.
+    - Their names are Mahlon and Chilion.
+    must_not_claim:
+    - That Naomi is reported to have borne seven sons.
+    - That the opening list proves her lifetime total of children.
+    - That Boaz or Obed is one of the two opening sons.
+    evidence:
+    - ref: Ruth 1:2
+      quote: the name of his wife Naomi, and the name of his two sons Mahlon and Chilion
+    - ref: Ruth 4:15
+      quote: thy daughter in law, which loveth thee, which is better to thee than seven sons
+    sufficient_chunk_sets:
+    - - kjv-ruth-01-01-15
+      - kjv-ruth-04-14-22
+  - id: 20c
+    status: draft_pending_independent_review
+    question: How do the women describe Naomi's daughter-in-law?
+    relation_to_original: changed_intent
+    ambiguity_notes: This asks for their praise, not the opening family count. No sons' names or number
+      of actual births are needed to answer it.
+    source_only_answerability: answerable
+    expected_answer: They say she loves Naomi and is better to her than seven sons.
+    required_facts:
+    - They describe the daughter-in-law as loving Naomi.
+    - They say she is better to Naomi than seven sons.
+    must_not_claim:
+    - That the comparison reports seven births.
+    - That the women are calling the daughter-in-law a biological son.
+    evidence:
+    - ref: Ruth 4:15
+      quote: thy daughter in law, which loveth thee, which is better to thee than seven sons
+    sufficient_chunk_sets:
+    - - kjv-ruth-04-14-22
